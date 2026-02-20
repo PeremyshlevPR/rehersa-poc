@@ -1,0 +1,14 @@
+# For Homebrew-installed PortAudio when the formula doesn't ship portaudio-2.0.pc.
+# Apple Silicon: prefix is /opt/homebrew/opt/portaudio
+# Intel Mac: replace with /usr/local/opt/portaudio (or run: brew --prefix portaudio)
+prefix=/opt/homebrew/opt/portaudio
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: portaudio-2.0
+Description: PortAudio - Portable Real-Time Audio Library
+Version: 19.7
+Requires:
+Libs: -L${libdir} -lportaudio
+Cflags: -I${includedir}
